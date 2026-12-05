@@ -58,14 +58,3 @@ Open https://$APP.azurewebsites.net. Submit the same review twice: the second an
 az group delete -n $RG --yes --no-wait
 ```
 
-## 5. Upgrades that look great on a CV
-- Move keys to **Azure Key Vault** with App Service **managed identity** (your Entra ID skills).
-- Add **Application Insights** and show cache hit rate.
-- Put the code on GitHub and deploy with **GitHub Actions**.
-- Add a small architecture diagram and screenshots to the repo README.
-
-## Talking points for interviews
-- **Cache-aside pattern:** check cache -> on miss call the service -> store with TTL. Cache failures never break the app (try/except).
-- **Why cache:** identical reviews skip a paid API call and answer faster.
-- **Cosmos DB:** NoSQL document store; partition key `/id` spreads writes evenly; discuss RU/s cost of cross-partition queries.
-- **Secrets:** app settings today, Key Vault + managed identity as the next step.
